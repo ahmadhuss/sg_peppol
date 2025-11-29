@@ -1,14 +1,14 @@
 app_name = "sg_peppol"
 app_title = "Sg Peppol"
 app_publisher = "Ahmad Hussnain"
-app_description = "Generate PEPPOL UBL 2.1 e-invoices from ERPNext"
+app_description = "Generate Singapore Peppol BIS 3.0 based e-invoices from ERPNext"
 app_email = "ahmadhussnain787@gmail.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe/erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -43,7 +43,9 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Sales Invoice": "sg_peppol/custom/sales_invoice.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -137,13 +139,11 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Invoice": {
+		"validate": "sg_peppol.sg_peppol.custom.sales_invoice.validate_doc",
+	}
+}
 
 # Scheduled Tasks
 # ---------------
